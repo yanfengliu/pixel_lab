@@ -56,19 +56,14 @@ The designated coordinator reads `../fleet/docs/skills/coordinator.md` before pl
 
 `npm test` · `npm run typecheck` · `npm run build` — all three before every code commit; only affected tests while iterating. There is no lint script; `npm run smoke` (drawing smoke test) exists as an extra check. Dependency audit gate: `npm audit --audit-level=high` (full tree and `--omit=dev`).
 
-## Session start
-
-Read `docs/devlog/summary.md` and `docs/architecture/ARCHITECTURE.md` before starting work. Of the summary, read the newest ten entries, which are at its top.
-
 ## Invariants & boundaries
 
 - TDD for behavior changes: tests first, testing the contract (app experience and mechanisms), not the code.
-- File size: keep every file under 500 LOC (hard ceiling 1000) — split god-objects by lifecycle/role.
+- File size: keep every `src/` file under 500 LOC (hard ceiling 1000, legacy ratchet in `test/architecture/loc-budget.test.ts`).
 
 ## Conventions
 
-- Devlog: `docs/devlog/summary.md` (one line per task; compact past 50 lines) + `docs/devlog/detailed/START_DATE_END_DATE.md` (per-task entry; archive via `git mv` when the active file passes 500 lines, starting a new file dated today).
 - Changelog `docs/changelog.md` + `package.json` version (external audience, migration focus): bump `c` per non-breaking change, `b` (reset `c`) per breaking change, `a` only when the user says so; one bump per coherent shipped change; pure refactors/doc sweeps bump nothing.
-- Architecture: structural changes update `docs/architecture/ARCHITECTURE.md` and append a row to `docs/architecture/drift-log.md`; non-obvious tradeoffs append to `docs/architecture/decisions.md` (append-only — supersede, never delete); non-structural fixes touch none of these.
-- Lessons: `docs/learning/lessons.md` per the fleet evidence-anchor rule; code lessons need a real test node id.
+- Architectural decisions live in `docs/architecture/decisions.md` (live-edited in place when superseded).
+- Lessons: `docs/learning/lessons.md` paired with `docs/learning/lessons-evidence.md` (`test/lessons-pairing.test.ts`); code lessons need a real test node id.
 - README updates when public surface or user-visible features change.
